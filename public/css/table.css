@@ -1,0 +1,454 @@
+/*.table{width:100%;border-collapse:collapse}
+.table th,.table td{border:2px solid #000;padding:5px;text-align:center;}
+input{padding:8px;margin:6px 0;display:block;width:100%;max-width:320px}
+button{padding:8px 12px;margin-top:8px}*/
+
+/* Table base */
+#tabela.dataTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  table-layout: fixed !important;
+}
+
+/* Fixed row height */
+#tabela.dataTable tbody tr {
+  height: 36px;
+}
+
+#tabela.dataTable thead tr {
+  height: 40px;
+}
+
+/* Header */
+#tabela.dataTable {
+  --thead-padding: 12px 16px; /* default value: vertical horizontal */
+}
+#tabela.dataTable thead th {
+  background: linear-gradient(180deg,#0b66c3,#054a8f);
+  color: #fff;
+  font-weight: 600;
+  padding: var(--thead-padding);
+  border-bottom: 2px solid rgba(255,255,255,0.08);
+  text-align: left;
+  position: relative; /* for resizer handle positioning */
+  box-sizing: border-box;
+  overflow: hidden;
+  white-space: nowrap; /* keep header single-line on wide screens */
+  max-width: none; /* allow natural header sizing */
+  text-overflow: ellipsis;
+}
+
+/* Alternating rows */
+#tabela.dataTable tbody tr:nth-child(odd) {
+  background: #dfe7ee;
+}
+#tabela.dataTable tbody tr:nth-child(even) {
+  background: #d4e1ee;
+}
+
+/* Hover */
+#tabela.dataTable tbody tr:hover {
+  background: #cfd0da;
+}
+
+#tabela.dataTable tbody td {
+  padding: 8px 12px;
+  color: #333;
+  vertical-align: middle;
+  text-align: left;
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+  height: 36px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Force fixed sizing with proper overflow handling */
+#tabela.dataTable td {
+  /* Respect column width definitions */
+  box-sizing: border-box;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  word-break: break-word;
+}
+@media (max-width: 900px) {
+  /* On narrower screens allow wrapping and reduce padding/font-size */
+  #tabela.dataTable td { 
+    white-space: normal; 
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  #tabela.dataTable thead th { white-space: normal; }
+}
+
+@media (max-width: 480px) {
+  /* Mobile: shrink font and padding to avoid overlap */
+  #tabela.dataTable td, #tabela.dataTable thead th {
+    font-size: 12px;
+    padding: 6px 8px;
+    line-height: 1.1;
+    white-space: normal;
+  }
+  /* Ensure the table wrapper scrolls horizontally if needed */
+  .table-card .dataTables_wrapper { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+}
+
+/* Wrapper spacing */
+.dataTables_wrapper {
+  margin-top: 16px;
+  font-size: 14px;
+  color: #333;
+}
+
+/* Search box */
+.dataTables_wrapper .dataTables_filter input {
+  border: 1px solid #cbd5e1;
+  padding: 6px 8px;
+  border-radius: 6px;
+  margin-left: 6px;
+  min-width: 160px;
+}
+
+/* Page length select */
+.dataTables_wrapper .dataTables_length select {
+  border: 1px solid #cbd5e1;
+  padding: 6px 8px;
+  border-radius: 6px;
+}
+
+/* Pagination buttons */
+.dataTables_wrapper .dataTables_paginate .paginate_button {
+  background: #fff;
+  border: 1px solid #cbd5e1;
+  color: #000; /* page numbers black */
+  padding: 6px 10px;
+  margin: 0 4px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.dataTables_wrapper .dataTables_paginate .paginate_button.current {
+  background: #000; /* selected page black */
+  color: #000 !important; /* user requested black text */
+  border-color: #000;
+}
+.dataTables_wrapper .dataTables_paginate .paginate_button:hover{
+  background:#f0f0f0;
+}
+
+/* Column resizer handle */
+.resizer {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 8px;
+  height: 100%;
+  cursor: col-resize;
+  user-select: none;
+  touch-action: none;
+}
+.resizer::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 10%;
+  bottom: 10%;
+  width: 2px;
+  background: rgba(255,255,255,0.35);
+  transform: translateX(-50%);
+}
+
+/* Reset button */
+.table-controls {
+  margin-top: 10px;
+  display: flex;
+  gap: 8px;
+}
+.btn-reset {
+    background: #0b66c3;
+    color: #fff;
+    border: 2px solid #0b66c3;
+    padding: 6px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.2s, color 0.2s, border 0.2s;
+}
+.btn-reset:hover {
+    background: #054a8f;
+    color: #fff;
+    border-color: #054a8f;
+}
+
+/* Card wrapper for the table to keep it boxed and centered */
+.table-card{
+  max-width: 1500px; /* adjust to desired box width */
+  margin: 18px auto; /* center horizontally with vertical spacing */
+  background: linear-gradient(135deg, #eaf3fa 0%, #b3d0e6 60%, #e0e7ef 100%);
+  /* Soft blue gradient, matches table and controls */
+  padding: 12px 14px;
+  border-radius: 14px;
+  box-shadow: 0 6px 24px rgba(11,102,195,0.10), 0 1.5px 6px rgba(0,0,0,0.08);
+  overflow: hidden;
+}
+
+/* If the table is wider than the card on small screens, enable horizontal scroll */
+.table-card .dataTables_wrapper {
+  overflow-x: auto;
+}
+
+
+
+.dt-paging-button.current,
+.dt-paging-button[aria-current="page"] {
+    background: #0b66c3 !important;
+    color: #fff !important;
+    border-color: #0b66c3 !important;
+    font-weight: 700 !important;
+}
+
+.dt-paging-button:not(.disabled):not([aria-disabled="true"]):not(.current):not([aria-current="page"]) {
+    color: #0b66c3 !important;
+    background: #fff !important;
+    font-weight: 700 !important;
+}
+.dt-info {
+    color: #0b66c3 !important;
+    font-weight: 600;
+    font-size: 1.05em;
+    padding: 4px 0;
+}
+/* Styling for entries dropdown */
+select.dt-input {
+    padding: 4px 8px !important;
+    margin: 3px 5px !important;
+    display: block !important;
+    width: auto !important;
+    min-width: 60px !important;
+    background-color: #0b66c3 !important;
+    color: #fff !important;
+    border: 2px solid #0b66c3 !important;
+    border-radius: 4px !important;
+    font-weight: 600 !important;
+}
+
+select.dt-input option {
+    background-color: #0b66c3 !important;
+    color: #fff !important;
+    padding: 4px !important;
+}
+
+/* Styling for entries per page label */
+label[for="dt-length-0"] {
+    color: #0b1a29 !important;
+    font-weight: 500 !important;
+    margin-left: 8px !important;
+}
+
+/* Styling for search box */
+.dt-search {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+}
+
+.dt-search label {
+    color: #0b66c3 !important;
+    font-weight: 600 !important;
+}
+
+input.dt-input {
+    padding: 4px 8px !important;
+    margin: 3px 5px !important;
+    display: block !important;
+    min-width: 200px !important;
+    background-color: white !important;
+    color: #000000 !important;
+    border: 2px solid #0b66c3 !important;
+    border-radius: 4px !important;
+    font-weight: 500 !important;
+}
+
+input.dt-input::placeholder {
+    color: #0b66c3 !important;
+    opacity: 0.7 !important;
+}
+
+/* Styling for DataTables paging */
+.dt-paging {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 16px 0 0 0;
+    gap: 4px;
+}
+
+.dt-paging-button {
+    background: #fff;
+    border: 2px solid #0b66c3;
+    color: #0b66c3;
+    padding: 6px 12px;
+    margin: 0 2px;
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+.dt-paging-button.current,
+.dt-paging-button:active {
+    background: #0b66c3;
+    color: #fff;
+    border-color: #0b66c3;
+}
+.dt-paging-button.disabled,
+.dt-paging-button[aria-disabled="true"] {
+    background: #e0e7ef;
+    color: #a0aec0;
+    border-color: #cbd5e1;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+.dt-paging-button:hover:not(.disabled):not([aria-disabled="true"]):not(.current):not([aria-current="page"]) {
+    background: #054a8f !important;
+    color: #fff !important;
+}
+
+/* Context menu and edit modal (integrated look) */
+.context-menu {
+  position: absolute;
+  z-index: 2000;
+  background: #fff;
+  border: 1px solid rgba(10,20,30,0.08);
+  box-shadow: 0 8px 24px rgba(11,102,195,0.08);
+  padding: 6px 0;
+  border-radius: 10px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: opacity 140ms ease, transform 140ms ease, visibility 140ms;
+  min-width: 140px;
+}
+.context-menu.show { opacity: 1; visibility: visible; transform: translateY(0) }
+.context-menu button {
+  display: block;
+  width: 100%;
+  padding: 10px 14px;
+  border: none;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--brand-navy);
+}
+.context-menu button:hover { background: rgba(11,102,195,0.06); }
+
+/* Compact action menu used in notas table actions column */
+.cell-action { position: relative; }
+.action-toggle { padding: 6px 10px; border-radius:6px; background: #f7f9fb; border:1px solid #dce7f2; cursor: pointer }
+.action-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 2100;
+  background: #fff;
+  border: 1px solid rgba(10,20,30,0.06);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  border-radius: 8px;
+  padding: 8px;
+  min-width: 160px;
+  display: none;
+}
+.action-menu.show { display: block; }
+.action-menu .menu-item { display: block; width:100%; padding:8px 10px; background:transparent; border:none; text-align:left; cursor:pointer; border-radius:6px }
+.action-menu .menu-item:hover { background: #f0f6fb }
+.action-menu .menu-item.danger { color: #b00020 }
+
+.modal {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10,20,30,0.45);
+  z-index: 2500;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 180ms ease, visibility 180ms ease;
+}
+.modal.show { opacity: 1; visibility: visible }
+.modal-content { background: #fff; padding: 18px; border-radius: 12px; width: 580px; max-width: 96%; box-shadow: 0 20px 40px rgba(11,102,195,0.08); border: 1px solid rgba(10,20,30,0.04); transform: translateY(-6px); transition: transform 180ms ease; }
+.modal.show .modal-content { transform: translateY(0) }
+.modal-content h3 { margin: 0 0 8px; color: var(--brand-navy) }
+.form-row { display:flex; gap:12px; margin:8px 0; align-items:center }
+.form-row label { width:120px; font-size:13px; color:var(--brand-navy); font-weight:600 }
+.form-row input, .form-row select { flex:1; padding:8px 10px; border-radius:8px; border:1px solid rgba(10,20,30,0.06); }
+.form-actions { display:flex; justify-content:flex-end; gap:8px; margin-top:12px }
+.modal .btn { padding:8px 14px; border-radius:8px }
+.modal .btn.save { background: linear-gradient(180deg,var(--brand-turquoise),#0c4560); color:#fff; border:1px solid rgba(13,83,119,0.12) }
+.modal .btn.save:hover { opacity:0.95 }
+
+/* Apply same table styling to #notasTable as #tabela */
+#notasTable.dataTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  table-layout: fixed !important;
+}
+
+/* Fixed row height for notas table */
+#notasTable.dataTable tbody tr {
+  height: 36px;
+}
+
+#notasTable.dataTable thead tr {
+  height: 40px;
+}
+
+#notasTable.dataTable thead th {
+  background: linear-gradient(180deg,#0b66c3,#054a8f);
+  color: #fff;
+  font-weight: 600;
+  padding: 12px 16px;
+  border-bottom: 2px solid rgba(255,255,255,0.08);
+  text-align: left;
+  position: relative;
+  box-sizing: border-box;
+  overflow: hidden;
+  white-space: nowrap;
+  max-width: 1px;
+  text-overflow: ellipsis;
+}
+
+#notasTable.dataTable tbody tr:nth-child(odd) {
+  background: #dfe7ee;
+}
+
+#notasTable.dataTable tbody tr:nth-child(even) {
+  background: #d4e1ee;
+}
+
+#notasTable.dataTable tbody tr:hover {
+  background: #cfd0da;
+}
+
+#notasTable.dataTable tbody td {
+  padding: 8px 12px;
+  color: #333;
+  vertical-align: middle;
+  text-align: left;
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+  height: 36px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width:640px){
+  .modal-content{ width: 94%; padding:12px }
+  .form-row label{ width:100px }
+}

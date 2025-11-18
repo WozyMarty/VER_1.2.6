@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Histórico</title>
+
+    <!---DataTables--->
+    <link rel="stylesheet" href="/lib/datatables/dataTables.css" />
+    <!---DataTables--->
+    
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/table.css">
+  <style>
+  body{
+    background-color: #c2c6d3;
+  }
+  
+  /* Responsive table styles */
+  @media (max-width: 1200px) {
+    #tabela.dataTable thead th {
+      padding: 8px 10px;
+      font-size: 13px;
+    }
+    #tabela.dataTable tbody td {
+      padding: 6px 8px;
+      font-size: 12px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .table-card {
+      max-width: 100%;
+      margin: 12px auto;
+      padding: 8px 10px;
+    }
+    #tabela.dataTable thead th {
+      padding: 6px 8px;
+      font-size: 11px;
+    }
+    #tabela.dataTable tbody td {
+      padding: 4px 6px;
+      font-size: 11px;
+      white-space: normal;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .table-card {
+      max-width: 100%;
+      margin: 8px auto;
+      padding: 6px 8px;
+    }
+    #tabela.dataTable thead th {
+      padding: 4px 6px;
+      font-size: 10px;
+    }
+    #tabela.dataTable tbody td {
+      padding: 3px 4px;
+      font-size: 10px;
+      white-space: normal;
+    }
+    .table-controls {
+      flex-wrap: wrap;
+    }
+  }
+  </style>
+  </head>
+<body>
+  <header>
+    <div class="brand" aria-hidden="false">
+      <div class="logo">T</div>
+      <div class="company" aria-hidden="true">
+        <div class="title">TECNOTOOLING</div>
+        <div class="sub">Smart Factory Solutions</div>
+      </div>
+    </div>
+
+    <div class="header-center" role="heading" aria-level="1">
+      <h1>ALMOXARIFADO</h1>
+    </div>
+
+    <div class="header-actions" aria-hidden="false">
+      <button class="icon-btn" aria-label="Home" title="Home" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color: #fff;">
+          <path d="M3 11.5L12 4l9 7.5" stroke="currentColor"></path>
+          <path d="M9 21V12h6v9" stroke="currentColor"></path>
+        </svg>
+      </button>
+
+        <button class="icon-btn" aria-label="Configurações" title="Configurações" type="button" data-action="configuracoes">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color: #fff;">
+            <path d="M12 15.5A3.5 3.5 0 1 0 12 8.5a3.5 3.5 0 0 0 0 7z"></path>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09c.67 0 1.24-.4 1.51-1a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06c.46.46 1.07.69 1.69.61.62-.08 1.15-.44 1.45-1.02.3-.58.23-1.24-.18-1.72L6.6 4.6"></path>
+          </svg>
+        </button>
+
+      <button class="icon-btn" aria-label="Sair" title="Sair" type="button" data-action="logout">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color: #fff;">
+          <path d="M16 17l5-5-5-5"></path>
+          <path d="M21 12H9"></path>
+          <path d="M9 19H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h4"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+    <main>
+    <div class="table-card">
+        <table id="tabela" class="table">
+      <thead>
+        <tr>
+            <th>Tipo</th>
+            <th>ID</th>
+            <th>Produto</th>
+            <th>P/N</th>
+            <th>S/N</th>
+            <th>Categoria</th>
+            <th>Setor</th>
+            <th>Peso (valor)</th>
+            <th>Peso (tipo)</th>
+            <th>Qtd</th>
+            <th>Qtd Min</th>
+            <th>Data</th>
+          </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <div class="table-controls">
+      <button id="resetCols" class="btn-reset" type="button">Reset column widths</button>
+    </div>
+    </div>
+  </main>
+    <div class="container"></div>
+  
+    <!-- historia scripts moved to /js/historico.js for CSP compliance -->
+  
+    <!--DataTables-->
+  <script src="/lib/jquery/jquery-3.7.1.min.js"></script>
+  <script src="/lib/datatables/dataTables.js"></script>
+  <script src="/js/historico.js"></script>
+  <script src="/js/colResize.js"></script>
+  <script src="/js/dashboard.js"></script>
+  <script src="/js/common.js"></script>
+</body>
+</html>

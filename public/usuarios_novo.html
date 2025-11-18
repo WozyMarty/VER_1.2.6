@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Criar Usuário — Almoxarifado</title>
+    <link rel="stylesheet" href="/css/style.css">
+  </head>
+  <body>
+    <header>
+      <div class="brand" aria-hidden="false">
+        <div class="logo">T</div>
+        <div class="company" aria-hidden="true">
+          <div class="title">TECNOTOOLING</div>
+          <div class="sub">Smart Factory Solutions</div>
+        </div>
+      </div>
+
+      <div class="header-center" role="heading" aria-level="1">
+        <h1>CRIAR USUÁRIO</h1>
+      </div>
+
+      <div class="header-actions" aria-hidden="false">
+        <button class="icon-btn" aria-label="Home" title="Home" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color: #fff;">
+            <path d="M3 11.5L12 4l9 7.5" stroke="currentColor"></path>
+            <path d="M9 21V12h6v9" stroke="currentColor"></path>
+          </svg>
+        </button>
+
+          <button class="icon-btn" aria-label="Configurações" title="Configurações" type="button" data-action="configuracoes">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color: #fff;">
+              <path d="M12 15.5A3.5 3.5 0 1 0 12 8.5a3.5 3.5 0 0 0 0 7z"></path>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09c.67 0 1.24-.4 1.51-1a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06c.46.46 1.07.69 1.69.61.62-.08 1.15-.44 1.45-1.02.3-.58.23-1.24-.18-1.72L6.6 4.6"></path>
+            </svg>
+          </button>
+
+        <button class="icon-btn" aria-label="Sair" title="Sair" type="button" data-action="logout">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color: #fff;">
+            <path d="M16 17l5-5-5-5"></path>
+            <path d="M21 12H9"></path>
+            <path d="M9 19H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h4"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="card usuarios-card" aria-label="Formulário criar usuário">
+        <div class="usuarios-card-inner">
+          <div class="card-head">
+            <h2>Novo Usuário</h2>
+            <p class="lead">Crie um usuário com papel apropriado. Apenas admins podem acessar esta página.</p>
+          </div>
+
+          <form id="form-user" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="username">Nome de usuário</label>
+                <input id="username" name="username" type="text" required placeholder="Ex.: jdoe">
+              </div>
+
+              <div class="field">
+                <label for="email">E-mail</label>
+                <input id="email" name="email" type="email" placeholder="Ex.: jdoe@empresa.com">
+              </div>
+
+              <div class="field">
+                <label for="password">Senha</label>
+                <input id="password" name="password" type="password" required placeholder="No mínimo 8 caracteres">
+                <div class="help">Dica: use uma senha forte (8+ caracteres).</div>
+              </div>
+
+              <div class="field">
+                <label for="role">Papel</label>
+                <select id="role" name="role">
+                  <option value="user">Usuário (user)</option>
+                  <option value="admin">Administrador (admin)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="actions actions-right">
+              <button type="button" class="btn cancel" id="btn-cancel">Cancelar</button>
+              <button type="submit" class="btn save">Criar</button>
+            </div>
+
+            <p id="msg" class="help" style="min-height:1.2em;margin-top:10px"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <script src="/js/dashboard.js"></script>
+    <script src="/js/usuarios_novo.js"></script>
+    <script src="/js/common.js"></script>
+  </body>
+</html>

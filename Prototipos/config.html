@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Configurações — TecnoTooling</title>
+  <style>
+    :root {
+      --brand:#0D5377;
+      --navy:#1A3247;
+      --bg:#ffffff;
+      --muted:#6b7280;
+      font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0}
+    body {
+      background: var(--bg);
+      color: var(--navy);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    header {
+        height: 72px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 20px;
+        gap: 12px;
+        background: linear-gradient(180deg,var(--brand),rgba(13,83,119,0.92));
+        color: #fff;
+        box-shadow: 0 6px 18px rgba(13,83,119,0.12);
+      }
+
+      .header-left { display:flex; align-items:center; gap:12px }
+      .header-center { flex: 1; text-align: center; }
+      .header-right { display:flex; align-items:center; gap:10px }
+
+      .icon-btn {
+        width:44px; height:44px; border-radius:10px;
+        background: rgba(255,255,255,0.08);
+        display:flex; align-items:center; justify-content:center;
+        cursor:pointer; border: 1px solid rgba(255,255,255,0.06);
+        color: #fff; font-size:18px; padding:6px;
+      }
+      .icon-btn:hover { background: rgba(255,255,255,0.12) }
+      .icon-btn img { display:block; width:22px; height:22px; object-fit:contain }
+
+      /* Theme overrides (visual only) */
+      [data-theme="dark"] {
+        --brand: #0b2130;
+        --navy: #e6eef6;
+        --bg: #0b1720;
+        --muted: #9aa8b6;
+      }
+
+    .logo-box {
+      width: 56px; height: 56px; border-radius: 10px;
+      background: rgba(13,83,119,1);
+      display: flex; align-items: center; justify-content: center;
+      padding: 6px;
+    }
+    .logo-img { width: 100%; height: 100%; object-fit: contain }
+
+    .company { display: flex; flex-direction: column }
+    .company .name { font-weight: 700; font-size: 15px }
+    .company .sub { font-size: 11px; opacity: 0.95; text-transform: uppercase }
+
+    .title { margin-left: auto; font-size: 18px; font-weight: 800; text-transform: uppercase }
+
+    .config-layout {
+      display: flex;
+      flex: 1;
+      height: 100%;
+    }
+
+    .sidebar {
+      width: 220px;
+      background: #f0f4f8;
+      border-right: 1px solid #d0d8e0;
+      padding: 24px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tab {
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: #e0e7ef;
+      color: var(--navy);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab.active {
+      background: var(--brand);
+      color: #fff;
+    }
+
+    .config-content {
+      flex: 1;
+      padding: 32px;
+      overflow-y: auto;
+    }
+
+    .panel {
+      width: 100%;
+      max-width: 960px;
+      background: #fbfdff;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 12px 30px rgba(13,83,119,0.06);
+      border: 1px solid rgba(13,83,119,0.06);
+    }
+
+    .section { margin-bottom: 32px }
+    .section h2 { margin: 0 0 12px 0; font-size: 20px }
+    .section p { margin: 0 0 12px 0; font-size: 13px; color: var(--muted) }
+
+    .profile-box {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: #e0e7ef;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      color: var(--brand);
+    }
+    .profile-info {
+      flex: 1;
+    }
+    .profile-info h3 { margin: 0; font-size: 18px }
+    .profile-info p { margin: 4px 0; font-size: 14px; color: var(--muted) }
+
+    .info-grid {
+      display: flex;
+      gap: 24px;
+      margin-top: 12px;
+    }
+    .info-box {
+      background: #f5f8fc;
+      padding: 12px;
+      border-radius: 8px;
+      flex: 1;
+    }
+    .info-box label {
+      font-size: 11px;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 4px;
+    }
+    .info-box span {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .edit-btn {
+      background: #fff;
+      border: 1px solid #ccc;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hidden { display: none }
+
+    .user-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 16px;
+}
+
+.user-table th,
+.user-table td {
+  padding: 10px;
+  border: 1px solid #d0d8e0;
+  text-align: left;
+  font-size: 14px;
+}
+
+.user-table th {
+  background: #f0f4f8;
+  color: var(--navy);
+  font-weight: 600;
+}
+
+</style>
+</head>
+<body>
+  <header>
+    <div class="header-left">
+      <div class="logo-box">
+        <img class="logo-img" alt="TecnoTooling" src="https://tecnotooling.com.br/wp-content/uploads/2025/07/logo-branca.png">
+      </div>
+      <div class="company">
+        <div class="name">TECNOTOOLING</div>
+        <div class="sub">Smart Factory Solutions</div>
+      </div>
+    </div>
+
+    <div class="header-center">
+      <div class="title">Configurações</div>
+    </div>
+
+    <div class="header-right">
+      <!-- Home button (uses external image placed in /imgs/) -->
+      <button title="Voltar à tela inicial" class="icon-btn" onclick="goHome()" aria-label="Voltar">
+        <img src="Imagens/home.png" alt="Voltar" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23cfd8e3%22/></svg>'" />
+      </button>
+
+      <!-- Theme toggle (uses sun/moon images in /imgs/) -->
+      <button id="themeToggle" title="Mudar tema" class="icon-btn" aria-pressed="false">
+        <img id="themeIconImg" src="Imagens/sunny-day.png" alt="Tema" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22><circle cx=%2212%22 cy=%2212%22 r=%224%22 fill=%22%23f5f7fb%22 stroke=%22%230d5377%22 stroke-width=%221%22/></svg>'" />
+      </button>
+    </div>
+  </header>
+
+  <div class="config-layout">
+    <aside class="sidebar">
+      <div class="tab active" onclick="showTab('perfil')">Perfil</div>
+      <div class="tab" onclick="showTab('medidas')">Medidas & Unidades</div>
+      <div class="tab" onclick="showTab('permissoes')">Permissões & Acesso</div>
+      <div class="tab" onclick="showTab('integracoes')">Integrações</div>
+      <div class="tab" onclick="showTab('backup')">Backup & Exportação</div>
+    </aside>
+
+    <main class="config-content">
+      <div class="panel">
+        <!-- Perfil -->
+        <div id="perfil" class="section">
+          <h2>Perfil do Usuário</h2>
+          <div class="profile-box">
+            <div class="avatar">👤</div>
+            <div class="profile-info">
+              <h3>João da Silva</h3>
+              <p>joao@tecnotooling.com.br</p>
+              <div class="info-grid">
+                <div class="info-box">
+                  <label>Cargo / Setor</label>
+                  <span>Almoxarifado</span>
+                </div>
+                <div class="info-box">
+                  <label>Nível de Acesso</label>
+                  <span>Operador</span>
+                </div>
+              </div>
+            </div>
+            <button class="edit-btn"><span>✏️</span> Editar</button>
+          </div>
+        </div>
+
+        <!-- Medidas & Unidades -->
+        <div id="medidas" class="section hidden">
+          <h2>Medidas & Unidades</h2>
+          <p>Configure unidades de medida, categorias e estoque mínimo.</p>
+        </div>
+
+        <!-- Permissões & Acesso -->
+<div id="permissoes" class="section hidden">
+  <h2>Permissões & Acesso</h2>
+  <p>Controle de usuários e níveis de acesso.</p>
+
+  <!-- Criar novo usuário -->
+  <div class="section">
+    <h3>Criar novo usuário</h3>
+    <p>Preencha os dados para adicionar um novo usuário ao sistema.</p>
+
+    <div class="invite-form">
+      <label for="nome">Nome completo</label>
+      <input id="nome" type="text" placeholder="Ex.: Maria Oliveira">
+
+      <label for="email">E-mail corporativo</label>
+      <input id="email" type="email" placeholder="Ex.: maria@empresa.com.br">
+
+      <label for="cargo">Cargo / Setor</label>
+      <input id="cargo" type="text" placeholder="Ex.: Produção">
+
+      <label for="nivel">Nível de acesso</label>
+      <select id="nivel">
+        <option value="operador">Operador</option>
+        <option value="supervisor">Supervisor</option>
+        <option value="admin">Administrador</option>
+      </select>
+
+  <button type="button" class="btn gerar-token">Criar usuário</button>
+    </div>
+  </div>
+
+  <!-- Lista de usuários -->
+  <div class="section">
+    <h3>Usuários cadastrados</h3>
+    <p>Veja os usuários ativos e seus níveis de acesso.</p>
+
+    <table class="user-table">
+      <thead>
+        <tr>
+          <th>Nome</th>
+          <th>E-mail</th>
+          <th>Cargo</th>
+          <th>Nível de acesso</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>João da Silva</td>
+          <td>joao@tecnotooling.com.br</td>
+          <td>Almoxarifado</td>
+          <td>Operador</td>
+        </tr>
+        <tr>
+          <td>Fernanda Lima</td>
+          <td>fernanda@tecnotooling.com.br</td>
+          <td>TI</td>
+          <td>Administrador</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+        <!-- Integrações -->
+        <div id="integracoes" class="section hidden">
+          <h2>Integrações</h2>
+          <p>Conecte o sistema com ferramentas externas.</p>
+        </div>
+
+        <!-- Backup & Exportação -->
+        <div id="backup" class="section hidden">
+          <h2>Backup & Exportação</h2>
+          <p>Exportar dados, fazer backup ou restaurar.</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function showTab(id) {
+      // remove active state from tabs
+      document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+      // hide only top-level sections (direct children of .panel) so nested .section blocks stay visible
+      document.querySelectorAll('.panel > .section').forEach(sec => sec.classList.add('hidden'));
+
+      const tabEl = document.querySelector(`.tab[onclick*="${id}"]`);
+      if (tabEl) tabEl.classList.add('active');
+
+      const target = document.getElementById(id);
+      if (target) target.classList.remove('hidden');
+    }
+  
+    // goHome used by header home button
+    function goHome() {
+      window.location.href = '/';
+    }
+
+    // Theme toggle (visual only). Persists in localStorage.
+    (function themeInit(){
+      const stored = localStorage.getItem('site-theme');
+      if (stored === 'dark') document.body.setAttribute('data-theme','dark');
+
+      const toggle = document.getElementById('themeToggle');
+      const iconImg = document.getElementById('themeIconImg');
+      if (!toggle) return;
+      const updateIcon = () => {
+        const dark = document.body.getAttribute('data-theme') === 'dark';
+        toggle.setAttribute('aria-pressed', String(dark));
+  // switch image src: night-mode for dark, sunny-day for light (use Imagens/ folder)
+  if (iconImg) iconImg.src = dark ? 'Imagens/night-mode.png' : 'Imagens/sunny-day.png';
+      };
+      updateIcon();
+
+      toggle.addEventListener('click', () => {
+        const isDark = document.body.getAttribute('data-theme') === 'dark';
+        if (isDark) {
+          document.body.removeAttribute('data-theme');
+          localStorage.removeItem('site-theme');
+        } else {
+          document.body.setAttribute('data-theme','dark');
+          localStorage.setItem('site-theme','dark');
+        }
+        updateIcon();
+      });
+    })();
+
+    document.querySelector('.gerar-token').addEventListener('click', function () {
+  const nome = document.getElementById('nome').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const cargo = document.getElementById('cargo').value.trim();
+  const nivel = document.getElementById('nivel').value;
+
+  if (!nome || !email || !cargo) {
+    alert('Preencha todos os campos antes de criar o usuário.');
+    return;
+  }
+
+  const tabela = document.querySelector('#permissoes .user-table tbody');
+  const novaLinha = document.createElement('tr');
+
+  novaLinha.innerHTML = `
+    <td>${nome}</td>
+    <td>${email}</td>
+    <td>${cargo}</td>
+    <td>${nivel.charAt(0).toUpperCase() + nivel.slice(1)}</td>
+  `;
+
+  tabela.appendChild(novaLinha);
+
+  // Limpa os campos
+  document.getElementById('nome').value = '';
+  document.getElementById('email').value = '';
+  document.getElementById('cargo').value = '';
+  document.getElementById('nivel').value = 'operador';
+});
+
+  </script>
+</body>
+</html>

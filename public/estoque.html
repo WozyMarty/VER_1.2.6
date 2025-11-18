@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Estoque</title>
+
+    <!---DataTables--->
+    <link rel="stylesheet" href="/lib/datatables/dataTables.css" />
+    <!---DataTables--->
+    
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/table.css">
+  </head>
+  <style>
+  body{
+    background-color: #c2c6d3;
+  }
+  </style>
+
+<body>
+  <header>
+    <div class="brand" aria-hidden="false">
+      <div class="logo">T</div>
+      <div class="company" aria-hidden="true">
+        <div class="title">TECNOTOOLING</div>
+        <div class="sub">Smart Factory Solutions</div>
+      </div>
+    </div>
+
+    <div class="header-center" role="heading" aria-level="1">
+      <h1>ALMOXARIFADO</h1>
+    </div>
+
+    <div class="header-actions" aria-hidden="false">
+      <button class="icon-btn" aria-label="Home" title="Home" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color: #fff;">
+          <path d="M3 11.5L12 4l9 7.5" stroke="currentColor"></path>
+          <path d="M9 21V12h6v9" stroke="currentColor"></path>
+        </svg>
+      </button>
+
+        <button class="icon-btn" aria-label="Configurações" title="Configurações" type="button" data-action="configuracoes">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color: #fff;">
+            <path d="M12 15.5A3.5 3.5 0 1 0 12 8.5a3.5 3.5 0 0 0 0 7z"></path>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09c.67 0 1.24-.4 1.51-1a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06c.46.46 1.07.69 1.69.61.62-.08 1.15-.44 1.45-1.02.3-.58.23-1.24-.18-1.72L6.6 4.6"></path>
+          </svg>
+        </button>
+
+      <button class="icon-btn" aria-label="Sair" title="Sair" type="button" data-action="logout">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color: #fff;">
+          <path d="M16 17l5-5-5-5"></path>
+          <path d="M21 12H9"></path>
+          <path d="M9 19H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h4"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+  
+  <!-- Context menu (shown on right-click) -->
+  <div id="rowMenu" class="context-menu" role="menu" aria-hidden="true">
+    <button id="menuEdit">✏️ Editar</button>
+      <button id="menuAddNota">📎 Adicionar Nota Fiscal</button>
+      <button id="menuViewNotas">📂 Visualizar Notas</button>
+    </div>
+
+  <!-- Edit modal will be loaded from /partials/edit-modal.html -->
+
+  <div class="table-card">
+    <table id="tabela" class="table">
+    <thead>
+      <tr>
+        <th width="20">ID</th>
+        <th width="100">Código</th>
+        <th width="100">Nome</th>
+        <th width="100">P/N</th>
+        <th width="100">S/N</th>
+        <th width="100">Categoria</th>
+        <th width="100">Setor</th>
+  <th width="100">Localização</th>
+  <th width="50">Quantidade</th>
+        <th width="50">Qtd Min.</th>
+        <th width="50">Peso (valor)</th>
+        <th width="50">Peso (tipo)</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+    </table>
+
+    <div class="table-controls">
+      <button id="resetCols" class="btn-reset" type="button">Reset column widths</button>
+    </div>
+  </div>
+
+    <!-- Upload Nota Fiscal modal -->
+    <div id="uploadModal" class="modal hidden" aria-hidden="true">
+      <div class="modal-content">
+        <h3>Anexar Nota Fiscal (PDF)</h3>
+        <form id="uploadForm">
+          <input type="hidden" id="upload-id">
+          <div class="form-row"><label>Arquivo (PDF)</label><input id="upload-file" type="file" accept="application/pdf" required></div>
+          <div class="form-actions">
+            <button type="button" id="uploadCancel" class="btn">Cancelar</button>
+            <button type="submit" id="uploadSend" class="btn save">Enviar</button>
+          </div>
+          <p id="uploadMsg" class="help" style="margin-top:8px"></p>
+        </form>
+      </div>
+    </div>
+
+      <!-- Attachments / Notas modal -->
+      <div id="attachmentsModal" class="modal" aria-hidden="true">
+        <div class="modal-content">
+          <h3>Anexos - Notas Fiscais</h3>
+          <div id="attachmentsList" style="max-height:380px; overflow:auto; margin-top:8px"></div>
+          <div style="margin-top:12px; display:flex; justify-content:space-between; gap:8px;">
+            <div>
+              <label for="attach-file">Adicionar/Substituir PDF</label>
+              <input type="file" id="attach-file" accept="application/pdf">
+            </div>
+            <div style="display:flex; gap:8px; align-items:center">
+              <button id="attachmentsClose" class="btn">Fechar</button>
+            </div>
+          </div>
+          <p id="attachmentsMsg" class="help" style="margin-top:8px"></p>
+        </div>
+      </div>
+
+
+
+  
+  
+    <!--DataTables-->
+  <script src="/lib/jquery/jquery-3.7.1.min.js"></script>
+  <script src="/lib/datatables/dataTables.js"></script>
+  <script src="/js/estoque.js"></script>
+  <script src="/js/colResize.js"></script>
+  <script src="/js/dashboard.js"></script>
+  <script src="/js/common.js"></script>
+</body>
+</html>

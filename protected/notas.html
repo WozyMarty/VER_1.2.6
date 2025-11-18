@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Notas Fiscais — Almoxarifado (Protegido)</title>
+    <link rel="stylesheet" href="/lib/datatables/dataTables.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/table.css">
+  </head>
+  <body>
+    <header>
+      <div class="brand" aria-hidden="false">
+        <div class="logo">T</div>
+        <div class="company" aria-hidden="true">
+          <div class="title">TECNOTOOLING</div>
+          <div class="sub">Smart Factory Solutions</div>
+        </div>
+      </div>
+
+      <div class="header-center" role="heading" aria-level="1">
+        <h1>Notas Fiscais</h1>
+      </div>
+
+      <div class="header-actions" aria-hidden="false">
+        <button class="icon-btn" aria-label="Home" title="Home" type="button" data-action="dashboard">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color: #fff;"><path d="M3 11.5L12 4l9 7.5" stroke="currentColor"></path><path d="M9 21V12h6v9" stroke="currentColor"></path></svg>
+        </button>
+        <button class="icon-btn" aria-label="Configurações" title="Configurações" type="button" data-action="configuracoes">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color: #fff;"><path d="M12 15.5A3.5 3.5 0 1 0 12 8.5a3.5 3.5 0 0 0 0 7z"></path></svg>
+        </button>
+        <button class="icon-btn" aria-label="Sair" title="Sair" type="button" data-action="logout">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color: #fff;"><path d="M16 17l5-5-5-5"></path><path d="M21 12H9"></path><path d="M9 19H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h4"></path></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="table-card">
+      <div class="wrapper" style="padding:12px 18px">
+        <table id="notasTable" class="table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Arquivo</th>
+            <th>Produto ID</th>
+            <th>Produto</th>
+            <th>Código</th>
+            <th>Principal</th>
+            <th>Enviado em</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </main>
+
+    <script src="/lib/jquery/jquery-3.7.1.min.js"></script>
+    <script src="/lib/datatables/dataTables.js"></script>
+  <script src="/js/dashboard.js"></script>
+  <script src="/js/common.js"></script>
+
+    <!-- PDF viewer modal using iframe -->
+    <div id="pdfViewerModal" class="modal" aria-hidden="true">
+      <div class="modal-content" style="width:90%; max-width:1100px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+          <h3 style="margin:0">Visualizador de Nota</h3>
+          <div>
+            <button id="pdfClose" class="btn">Fechar</button>
+          </div>
+        </div>
+        <div style="margin-top:12px;">
+          <iframe id="pdfViewerIframe" src="" style="width:100%; height:75vh; border:0;" title="Visualizador de Nota"></iframe>
+        </div>
+      </div>
+    </div>
+
+    <script src="/js/notas.js"></script>
+  </body>
+</html>
